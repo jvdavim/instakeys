@@ -1,4 +1,4 @@
-# Instagram Booster
+# instakeys
 
 A browser extension for Chrome and Firefox that adds keyboard hotkeys to Instagram on the web.
 It is not published in any store; load it from this folder. There is no build step.
@@ -25,11 +25,11 @@ After editing the code, click **Reload** on the same page.
 
 To keep it installed, use Firefox Developer Edition, Nightly or ESR: set
 `xpinstall.signatures.required` to `false` in `about:config`, zip the contents of this folder
-(`zip -r ../instagram-booster.zip manifest.json src`), and install the zip from
+(`zip -r ../instakeys.zip manifest.json src`), and install the zip from
 `about:addons` → gear icon → **Install Add-on From File…**. Regular Firefox only installs
 add-ons signed by Mozilla.
 
-If the hotkeys do nothing, open `about:addons` → Instagram Booster → **Permissions** and
+If the hotkeys do nothing, open `about:addons` → instakeys → **Permissions** and
 check that access to `www.instagram.com` is allowed.
 
 ## Hotkeys
