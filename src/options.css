@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; }
+body { font: 14px system-ui, sans-serif; margin: 16px auto; padding: 0 16px; width: 360px; }
+h1 { font-size: 18px; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 4px 0; }
+td:last-child { text-align: right; }
+td button { min-width: 130px; font-family: monospace; }
+button { padding: 4px 10px; cursor: pointer; }
+#message { min-height: 1.4em; }
