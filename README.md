@@ -14,7 +14,7 @@ The extension stays installed after restarting Chrome. After editing the code, c
 reload icon on its card in `chrome://extensions`, then reload the Instagram tab.
 Other Chromium browsers (Edge, Brave, ...) work the same way from their extensions page.
 
-## Load in Firefox (128 or newer)
+## Load in Firefox (140 or newer, 142 on Android)
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and select `manifest.json` in this folder.
