@@ -231,8 +231,14 @@
 
   const swallowed = new Set(); // physical keys whose keyup Instagram must not see either
 
+  // A clicked button keeps the focus, so focus alone doesn't tell that the user
+  // means to press it with the keyboard.
+  let tabbing = false;
+  document.addEventListener('pointerdown', (e) => { if (e.isTrusted) tabbing = false; }, true);
+
   function onKeyDown(e) {
     if (e.isComposing) return;
+    if (e.key === 'Tab') tabbing = true;
     const target = e.composedPath()[0];
     if (isTyping(target)) return;
 
@@ -240,8 +246,8 @@
     const action = ACTIONS.find((a) => bindings[a.id] === combo);
     if (!combo || !action) return;
 
-    // Leave Space and Enter to a focused button or link, so Tab navigation keeps working.
-    if ((combo === 'Space' || combo === 'Enter') && target.closest?.('button, a, [role="button"], [role="link"]')) {
+    // Leave Space and Enter to a button or link reached with Tab, so keyboard navigation keeps working.
+    if (tabbing && (combo === 'Space' || combo === 'Enter') && target.closest?.('button, a, [role="button"], [role="link"]')) {
       return;
     }
 

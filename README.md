@@ -52,7 +52,7 @@ hotkey and press the new combination. Changes apply to open tabs immediately.
 
 - Hotkeys are ignored while you are typing in a comment, search box or message.
 - Video hotkeys keep their normal browser behaviour when no video is on screen.
-- `Space` on a focused button or link activates it, as usual.
+- `Space` on a button or link reached with `Tab` activates it, as usual.
 - Speed (0.25× to 3×) carries over to the next video until you reload the tab.
   Volume is also remembered across reloads.
 - Avoid combinations your browser reserves, such as `Ctrl` + `W`.
