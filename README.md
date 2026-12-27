@@ -1,6 +1,7 @@
 # instakeys
 
-A browser extension for Chrome and Firefox that adds keyboard hotkeys to Instagram on the web.
+A browser extension for Chrome and Firefox that adds keyboard hotkeys and a video
+progress bar to Instagram on the web.
 It is not published in any store; load it from this folder. There is no build step.
 
 ## Load in Chrome
@@ -31,6 +32,11 @@ add-ons signed by Mozilla.
 
 If the hotkeys do nothing, open `about:addons` → instakeys → **Permissions** and
 check that access to `www.instagram.com` is allowed.
+
+## Progress bar
+
+A thin gradient bar along the bottom of the video on screen shows how far it has played. It is
+for display only: clicks go through it to Instagram. Live videos have no bar.
 
 ## Hotkeys
 
@@ -69,6 +75,6 @@ Instagram has no public page structure, so an update on their side can break thi
 ## Files
 
 - `manifest.json`: extension manifest, shared by both browsers
-- `src/content.js`: hotkey handling on Instagram
+- `src/content.js`: hotkey handling and progress bar on Instagram
 - `src/shared.js`: action list, default hotkeys, key naming
 - `src/options.*`: hotkey settings page

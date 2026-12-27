@@ -101,6 +101,54 @@
     }, 900);
   }
 
+  // ---- Progress bar ----
+
+  const BAR_INSET = 8; // distance from the video's sides and bottom
+  const BAR_HEIGHT = 4;
+
+  const bar = document.createElement('div');
+  bar.id = 'igb-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.style.cssText =
+    `position:absolute;height:${BAR_HEIGHT}px;border-radius:${BAR_HEIGHT}px;z-index:2;` +
+    'background:rgba(255,255,255,.3);box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none;';
+
+  // The gradient spans the whole bar and is uncovered as the video plays.
+  const barFill = document.createElement('div');
+  barFill.style.cssText =
+    'height:100%;border-radius:inherit;' +
+    'background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);';
+
+  const barKnob = document.createElement('div');
+  barKnob.style.cssText =
+    'position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:#fff;' +
+    'box-shadow:0 0 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);';
+
+  bar.append(barFill, barKnob);
+
+  // Runs every frame, so the bar moves smoothly and follows the video while
+  // the page scrolls or resizes. Browsers pause it in background tabs.
+  function drawProgress() {
+    requestAnimationFrame(drawProgress);
+    const video = activeVideo();
+    // Live videos and videos still loading have no length to measure against.
+    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) {
+      bar.remove();
+      return;
+    }
+
+    // Next to the video, so that whatever covers the video covers the bar too.
+    if (bar.parentElement !== video.parentElement) video.after(bar);
+    bar.style.left = `${video.offsetLeft + BAR_INSET}px`;
+    bar.style.top = `${video.offsetTop + video.offsetHeight - BAR_INSET - BAR_HEIGHT}px`;
+    bar.style.width = `${Math.max(0, video.offsetWidth - 2 * BAR_INSET)}px`;
+
+    const percent = Math.min(100, (video.currentTime / video.duration) * 100);
+    barFill.style.clipPath = `inset(0 ${100 - percent}% 0 0 round ${BAR_HEIGHT}px)`;
+    barKnob.style.left = `${percent}%`;
+  }
+  requestAnimationFrame(drawProgress);
+
   // ---- Playback actions ----
 
   function playPause(video) {

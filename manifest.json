@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "instakeys",
   "version": "0.1.0",
-  "description": "Keyboard hotkeys for Instagram web: playback, speed, volume and navigation.",
+  "description": "Keyboard hotkeys and a video progress bar for Instagram web.",
   "permissions": ["storage"],
   "content_scripts": [
     {
