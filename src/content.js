@@ -161,6 +161,14 @@
   document.addEventListener('loadeddata', applySettings, true);
   document.addEventListener('play', applySettings, true);
 
+  // Instagram also resets the volume of a video that is already playing, such as
+  // when it loops, which fires neither event above. Put the chosen one back.
+  document.addEventListener('volumechange', (e) => {
+    const video = e.target;
+    if (!(video instanceof HTMLVideoElement)) return;
+    if (volume !== null && video.volume !== volume) video.volume = volume;
+  }, true);
+
   // A real click may be on Instagram's mute button: stop overriding its choice.
   document.addEventListener('click', (e) => { if (e.isTrusted) muted = null; }, true);
 
